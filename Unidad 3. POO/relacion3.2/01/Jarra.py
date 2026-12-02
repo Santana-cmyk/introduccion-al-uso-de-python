@@ -1,7 +1,7 @@
 class Jarra:
     def __init__(self, capacidad: int, contenido: int = 0):
-        if capacidad < 0:
-            raise ValueError("La capacidad no puedes ser negativa")
+        if capacidad <= 0:
+            raise ValueError("La capacidad debe ser mayor que cero")
         if contenido < 0:
             raise ValueError("El contenido no puede ser negativo")
         if contenido > capacidad:
@@ -20,23 +20,16 @@ class Jarra:
         self.contenido = 0
 
     def servir(self, cantidad: int):
-        if cantidad > self.capacidad:
-            raise ValueError("No se puede servir una cantidad superior a la propia capacidad de la jarra")
-        else:
-            self.contenido -= cantidad
+        if cantidad < 0 or cantidad > self.contenido:
+            raise ValueError("La cantidad debe estar entre cero y el contenido de la jarra")
+        self.contenido -= cantidad
 
-    def llenar_desde(self, jarraOrigen: "Jarra", cantidad: int):
+    def llenar_desde(self, jarraOrigen: "Jarra", cantidad: int = None):
         espacio_disponible = self.capacidad - self.contenido
-
+        if cantidad is None or cantidad > espacio_disponible:
+            cantidad = espacio_disponible
         if cantidad > jarraOrigen.contenido:
             cantidad = jarraOrigen.contenido
 
-        if cantidad > espacio_disponible:
-            cantidad = espacio_disponible
-
-        jarraOrigen.contenido -= cantidad
+        jarraOrigen.servir(cantidad)
         self.contenido += cantidad
-
-
-
-
